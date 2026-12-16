@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabe Rubin — Researcher Portfolio</title>
+  <meta name="description" content="Researcher portfolio of Gabe Rubin — CS student at Rowan University working on tabular machine learning, geospatial data pipelines, retrieval systems, and embedded robotics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- REMOVE THIS BANNER BEFORE PUBLISHING TO GITHUB PAGES -->
+  <aside class="author-banner" aria-label="Drafting reminder">
+    <div class="author-banner-inner">
+      <span class="draft-tag">Draft Scaffold</span>
+      <span>Replace every amber <strong>[YOUR WORDS]</strong> prompt below with your own writing, add a redacted PDF at <code>site/assets/Gabe-Rubin-Resume.pdf</code> (and restore the Resume PDF links), then delete this banner before final submission.</span>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="site-brand" href="index.html">Gabe Rubin</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#work">Selected Work</a>
+        <a href="#beyond">Off the Clock</a>
+        <a href="#background">Background</a>
+        <a class="nav-essay" href="article.html">Opinion Essay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-band">
+      <div class="container reveal">
+        <p class="eyebrow">Rowan University · Class of 2028 · Systems, ML &amp; Embedded Engineering</p>
+        <h1 class="hero-title">Gabe Rubin</h1>
+
+        <div class="author-prompt">
+          <strong>[YOUR WORDS — Short Introduction]</strong>
+          <p style="margin: 0.35rem 0 0;">
+            Replace this box with 3–5 plain sentences in your own voice covering:
+            (1) who you are and what you build, (2) the technical or research questions you care about right now, and
+            (3) what you want next (e.g., a research lab, research engineering role, or graduate study). Avoid slogans like
+            &ldquo;passionate about research&rdquo; — name the specific systems and questions you want to work on.
+          </p>
+        </div>
+
+        <div class="contact-strip" aria-label="Contact links">
+          <a class="contact-pill" href="mailto:gaberubin@outlook.com">gaberubin@outlook.com</a>
+          <a class="contact-pill" href="https://www.linkedin.com/in/gabriel-rubin-a97254264" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="contact-pill" href="https://github.com/gaberubin" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <!-- Once you place a redacted PDF at assets/Gabe-Rubin-Resume.pdf, restore:
+          <a class="contact-pill" href="assets/Gabe-Rubin-Resume.pdf">Resume (PDF)</a>
+          -->
+        </div>
+
+        <article class="essay-spotlight reveal reveal-delay-1" aria-label="Featured opinion article">
+          <div>
+            <p class="essay-spotlight-meta">Opinion Article · Tabular ML &amp; Geospatial Feature Engineering</p>
+            <h2><span class="author-inline">[YOUR ESSAY TITLE — e.g., your thesis on tabular models &amp; spatial features]</span></h2>
+            <p>
+              <span class="author-inline">[YOUR 1-SENTENCE HOOK]</span> Write one direct sentence stating your claim and why a researcher reading your portfolio should click through.
+            </p>
+          </div>
+          <a class="btn-primary" href="article.html">Read the essay &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 // Selected Work</span>
+            <h2 class="section-title">Systems &amp; Research Projects</h2>
+          </div>
+          <p class="section-note">Factual build specs from my work, paired with the questions and tradeoffs behind each one.</p>
+        </div>
+
+        <div class="work-grid">
+          <!-- Project 1: Appraisal ML Prediction -->
+          <article class="card reveal">
+            <p class="card-meta">Rowan University · Research Student · Aug 2026 &ndash; Current</p>
+            <h3 class="card-title">NJ Property Appraisal ML Pipeline</h3>
+            <p class="card-facts">
+              Built a C++ and DuckDB data pipeline joining statewide New Jersey tax assessment and sales records into a versioned dataset of nearly 175,000 property sales. Geolocated properties via state parcel maps with a self-hosted Nominatim geocoder fallback, engineered OpenStreetMap distance-weighted amenity scores (schools, hospitals, transit, restaurants), and tuned a LightGBM + XGBoost ensemble with Optuna (12.7% MAPE, R&sup2; = 0.91 on held-out sales), backed by Cloudflare R2 storage.
+            </p>
+            <div class="metrics-row" aria-label="Technologies and metrics">
+              <span class="tag tag-accent">12.7% MAPE · R&sup2; 0.91</span>
+              <span class="tag">~175k sales</span>
+              <span class="tag">C++</span>
+              <span class="tag">DuckDB</span>
+              <span class="tag">Python</span>
+              <span class="tag">LightGBM / XGBoost</span>
+            </div>
+            <div class="author-prompt">
+              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
+              <ul>
+                <li><strong>What was the question?</strong> What appraisal or spatial modeling question were you trying to answer?</li>
+                <li><strong>What was hard?</strong> Name the actual messiest failure mode (e.g., parcel join mismatches, geocoder edge cases, spatial leakage, or outliers).</li>
+                <li><strong>What did you do / what would you ask next?</strong> Explain your own decision and what experiment you want to try next.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 2: Locally-Hosted AI Chatbot -->
+          <article class="card reveal reveal-delay-1">
+            <p class="card-meta">Global Public Safety · R&amp;D Intern · Jul 2025 &ndash; Current</p>
+            <h3 class="card-title">Locally-Hosted RAG &amp; Codebase Assistant</h3>
+            <p class="card-facts">
+              Designed an offline Retrieval-Augmented Generation pipeline over company documentation and source repositories, pairing a Vue.js frontend with a C# backend API and Qdrant vector storage. Authored semantic PDF chunking with vision-model descriptions of figures, built static-analysis codebase indexes capturing call graphs and dependencies, and added query rewriting and guardrails.
+            </p>
+            <div class="metrics-row" aria-label="Technologies">
+              <span class="tag">C#</span>
+              <span class="tag">Vue.js</span>
+              <span class="tag">Qdrant</span>
+              <span class="tag">Static Analysis</span>
+              <span class="tag">RAG</span>
+            </div>
+            <div class="author-prompt">
+              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
+              <ul>
+                <li><strong>What was the question?</strong> What made off-the-shelf chunking or retrieval fail for internal docs and repositories?</li>
+                <li><strong>What was hard?</strong> Describe a real bottleneck (e.g., figure extraction, call-graph granularity, or guardrail false positives).</li>
+                <li><strong>What did you do / what would you ask next?</strong> How did you evaluate answer quality, and what still breaks?</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 3: Legacy Monorepo Modernization -->
+          <article class="card reveal">
+            <p class="card-meta">Global Public Safety · R&amp;D Intern</p>
+            <h3 class="card-title">230-Project Java Monorepo Modernization</h3>
+            <p class="card-facts">
+              Moved a 230-project Java monorepo (10,000+ source files) from manual workstation builds to automated Azure DevOps CI/CD. Authored a shared parent POM standardizing JUnit 5, Mockito, Surefire, and JaCoCo alongside a reusable build/test/sign/publish pipeline template for Azure Artifacts. Rolled out pipelines and retrofitted unit tests across 191 Maven projects in a single 570-file change while keeping legacy JUnit 3/4 suites running via the vintage engine, planned a 15-phase dependency-ordered Java 25 migration, and converted ANT modules to Gradle—including breaking a six-project circular dependency.
+            </p>
+            <div class="metrics-row" aria-label="Technologies and metrics">
+              <span class="tag tag-accent">230 projects · 10k+ files</span>
+              <span class="tag">Java</span>
+              <span class="tag">Maven</span>
+              <span class="tag">Gradle</span>
+              <span class="tag">Azure DevOps</span>
+            </div>
+            <div class="author-prompt">
+              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
+              <ul>
+                <li><strong>What was the question?</strong> How do you introduce automated testing and modern builds without halting active releases?</li>
+                <li><strong>What was hard?</strong> Walk through untangling the six-project circular dependency or keeping JUnit 3/4/5 aligned.</li>
+                <li><strong>What did you do / what would you ask next?</strong> What surprised you about dependency-ordering a 15-phase Java 25 migration?</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 4: Fine-Tuning Qwen3.5 0.8B -->
+          <article class="card reveal reveal-delay-1">
+            <p class="card-meta">Global Public Safety · R&amp;D Intern</p>
+            <h3 class="card-title">QLoRA Fine-Tuning of Qwen3.5 0.8B for Structured Queries</h3>
+            <p class="card-facts">
+              Built a configurable Google Colab pipeline using Unsloth and QLoRA to fine-tune Qwen3.5 0.8B on a 1,000-example dataset using 4-bit quantization, translating free-form law enforcement person queries into structured JSON records. Merged LoRA adapters and exported the resulting weights to Q4_0 GGUF for local CPU/GPU inference.
+            </p>
+            <div class="metrics-row" aria-label="Technologies and metrics">
+              <span class="tag tag-accent">0.8B &rarr; Q4_0 GGUF</span>
+              <span class="tag">Python</span>
+              <span class="tag">Hugging Face</span>
+              <span class="tag">Unsloth</span>
+              <span class="tag">QLoRA</span>
+            </div>
+            <div class="author-prompt">
+              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
+              <ul>
+                <li><strong>What was the question?</strong> Could a sub-1B quantized model emit reliable schema-valid JSON locally?</li>
+                <li><strong>What was hard?</strong> What errors appeared after 4-bit Q4_0 quantization or on ambiguous queries?</li>
+                <li><strong>What did you do / what would you ask next?</strong> How did you test schema fidelity, and where would you push accuracy next?</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subgrid-label">Additional Engineering &amp; Robotics Work</h3>
+        <div class="compact-grid">
+          <article class="compact-card">
+            <h3>[WIP] AI-Assisted Legacy Software Debugging</h3>
+            <p>
+              Investigating build environments and test harnesses to extend an AI bug-fixing agent to legacy VB6 and .NET Framework applications; scripted SQL Server test database rebuilds and synthetic data population using Python, SQL, and Bash.
+            </p>
+          </article>
+          <article class="compact-card">
+            <h3>FIRST Robotics Championship (2023&ndash;2025)</h3>
+            <p>
+              Team lead. Configured swerve drive modules, led arm design and custom part fabrication, and built an ESP32-based sensor controller in C++ integrating IMU and optical flow data onto the robot CAN bus with an onboard pit-debugging status display.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="beyond" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 // Off the Clock</span>
+            <h2 class="section-title">Independent Builds &amp; Reverse Engineering</h2>
+          </div>
+          <p class="section-note">Problems I picked up without a syllabus or ticket.</p>
+        </div>
+
+        <div class="beyond-layout">
+          <article class="card">
+            <p class="card-meta">Ongoing Independent Project · C++ &amp; Python</p>
+            <h3 class="card-title">[WIP] Independent Honda Accord ECU Tuning Software</h3>
+            <p class="card-facts">
+              Developing independent ECU tuning software for a Honda Accord. Reverse-engineered KTuner&rsquo;s binary datalog format and implemented C++ and Python tooling to decode engine sensor streams, export CSV logs, and validate decoded channels against reference exports.
+            </p>
+            <div class="author-prompt">
+              <strong>[YOUR WORDS — Why This &amp; What You Found]</strong>
+              <p style="margin: 0.35rem 0 0;">
+                Write 3–4 sentences in your own words: why you started reverse-engineering KTuner&rsquo;s format, one specific byte-layout or scaling puzzle you cracked while validating against reference CSVs, and what you are building next.
+              </p>
+            </div>
+          </article>
+
+          <ul class="build-list" aria-label="Other independent hardware and software builds">
+            <li>
+              <strong>Bluetooth Health Monitor Investigation (C# / MAUI)</strong>
+              <span>Scanned local patient-monitoring devices over BLE, reverse-engineered proprietary diagnostic properties, and built a time-series UI.</span>
+            </li>
+            <li>
+              <strong>Automated Dehumidifier Drain (ESP32 / C++)</strong>
+              <span>Controlled a drain pump via a capacitive water-level sensor and triggered IFTTT REST webhooks to email status updates.</span>
+            </li>
+            <li>
+              <strong>Roaming Coverage Robot (C++ / Microcontroller)</strong>
+              <span>Built a robotic platform and surface-coverage algorithm modeled after autonomous floor-sweep patterns.</span>
+            </li>
+            <li>
+              <strong>NJ Steamtank Plastic Collection Robot</strong>
+              <span>Designed and fabricated a sea-surface plastic collection robot driven by a compact water-jet impeller and custom drive electronics.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 // Skills &amp; Background</span>
+            <h2 class="section-title">Technical Capabilities, Education &amp; Experience</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Systems, Languages &amp; Data</h3>
+            <p>C, C++, C#, Java, Python, TypeScript, JavaScript, Visual Basic; SQLite, DuckDB, SQL Server, Cloudflare R2.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Machine Learning &amp; AI</h3>
+            <p>RAG pipelines, Qdrant vector databases, semantic parsing, LoRA &amp; QLoRA fine-tuning (Unsloth / Hugging Face), LightGBM, XGBoost, Optuna, prompt engineering.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Web, Build Systems &amp; CI/CD</h3>
+            <p>Vue.js, React, Qt, .NET MAUI; Git, GitHub, Azure DevOps, Maven, Gradle, JUnit 5, Mockito, JaCoCo.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Hardware, CAD &amp; Shop Fabrication</h3>
+            <p>ESP32, CAN bus, BLE, soldering, breadboarding; Fusion 360, FreeCAD; TIG welding, CNC plasma, basic CNC milling, 3D printing.</p>
+          </div>
+        </div>
+
+        <div class="background-grid">
+          <div class="timeline-card">
+            <h3>Experience</h3>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <div class="timeline-item-head">
+                  <span>Rowan University &mdash; Research Student</span>
+                  <span class="timeline-date">Aug 2026 &ndash; Current</span>
+                </div>
+                <div class="timeline-sub">ML research on NJ housing prices, C++ &amp; DuckDB statewide dataset construction, cloud storage &amp; team documentation.</div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-item-head">
+                  <span>Global Public Safety &mdash; R&amp;D Intern</span>
+                  <span class="timeline-date">Jul 2025 &ndash; Current</span>
+                </div>
+                <div class="timeline-sub">Offline RAG chatbot, semantic vector DB construction, Java monorepo CI/CD modernization, QLoRA fine-tuning.</div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-item-head">
+                  <span>Mixed Media Arts LLC &mdash; Camp Counselor</span>
+                  <span class="timeline-date">Summers 2022 &ndash; 2024</span>
+                </div>
+                <div class="timeline-sub">Reception, materials preparation, instructional assistant for ages 6&ndash;13.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <h3>Education &amp; Coursework</h3>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <div class="timeline-item-head">
+                  <span>Rowan University</span>
+                  <span class="timeline-date">Class of 2028</span>
+                </div>
+                <div class="timeline-sub">Coursework: Data Structures &amp; Algorithms, Computer Organization, Lab Techniques, Discrete Math, Linear Algebra, Calculus III, Statistics, Physics (Mechanics &amp; E&amp;M).</div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-item-head">
+                  <span>Eastern Regional High School</span>
+                  <span class="timeline-date">Graduated 2024</span>
+                </div>
+                <div class="timeline-sub">Academic Award for Engineering Robotics II. AP CS, Engineering Robotics Independent Study, Honors Electronics Tech I, Calculus, AP Physics.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-bar">
+          <p><strong>Full Resume (Attachment):</strong> This site is the portfolio; a printable copy of my resume belongs alongside it once personal address/phone details are redacted.</p>
+          <span class="author-inline">Add redacted PDF at assets/Gabe-Rubin-Resume.pdf</span>
+          <!-- Once added, replace the span above with:
+          <a class="contact-pill" href="assets/Gabe-Rubin-Resume.pdf">Download Resume PDF</a>
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Gabe Rubin &mdash; CS Researcher Portfolio</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="index.html">Portfolio</a>
+        <a href="article.html">Opinion Essay</a>
+        <a href="mailto:gaberubin@outlook.com">gaberubin@outlook.com</a>
+        <a href="https://github.com/gaberubin" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/gabriel-rubin-a97254264" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
