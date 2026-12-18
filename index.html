@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabe Rubin — Researcher Portfolio</title>
-  <meta name="description" content="Researcher portfolio of Gabe Rubin — CS student at Rowan University working on tabular machine learning, geospatial data pipelines, retrieval systems, and embedded robotics.">
+  <meta name="description" content="Portfolio of Gabe Rubin — Computer Science student at Rowan University and R&amp;D intern building deterministic data pipelines, tabular ML models, offline RAG systems, and embedded tools.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,14 +12,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <!-- REMOVE THIS BANNER BEFORE PUBLISHING TO GITHUB PAGES -->
-  <aside class="author-banner" aria-label="Drafting reminder">
-    <div class="author-banner-inner">
-      <span class="draft-tag">Draft Scaffold</span>
-      <span>Replace every amber <strong>[YOUR WORDS]</strong> prompt below with your own writing, add a redacted PDF at <code>site/assets/Gabe-Rubin-Resume.pdf</code> (and restore the Resume PDF links), then delete this banner before final submission.</span>
-    </div>
-  </aside>
 
   <header class="site-header">
     <div class="container nav-inner">
@@ -39,31 +31,22 @@
         <p class="eyebrow">Rowan University · Class of 2028 · Systems, ML &amp; Embedded Engineering</p>
         <h1 class="hero-title">Gabe Rubin</h1>
 
-        <div class="author-prompt">
-          <strong>[YOUR WORDS — Short Introduction]</strong>
-          <p style="margin: 0.35rem 0 0;">
-            Replace this box with 3–5 plain sentences in your own voice covering:
-            (1) who you are and what you build, (2) the technical or research questions you care about right now, and
-            (3) what you want next (e.g., a research lab, research engineering role, or graduate study). Avoid slogans like
-            &ldquo;passionate about research&rdquo; — name the specific systems and questions you want to work on.
-          </p>
-        </div>
+        <p class="hero-lead">
+          I&rsquo;m a computer science undergraduate at Rowan University and an R&amp;D intern at Global Public Safety working across deterministic C++ data pipelines, tabular machine learning, locally hosted AI tooling, and embedded hardware. I like problems where messy public records, legacy repositories, or opaque binary hardware streams have to be turned into measurable models and software you can actually trust. Next, I&rsquo;m working toward a career as an industry R&amp;D software engineer.
+        </p>
 
         <div class="contact-strip" aria-label="Contact links">
           <a class="contact-pill" href="mailto:gaberubin@outlook.com">gaberubin@outlook.com</a>
-          <a class="contact-pill" href="https://www.linkedin.com/in/gabriel-rubin-a97254264" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="contact-pill" href="https://github.com/gaberubin" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <!-- Once you place a redacted PDF at assets/Gabe-Rubin-Resume.pdf, restore:
-          <a class="contact-pill" href="assets/Gabe-Rubin-Resume.pdf">Resume (PDF)</a>
-          -->
+          <a class="contact-pill" href="https://www.linkedin.com/in/gabriel-rubin-a97254264" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
 
         <article class="essay-spotlight reveal reveal-delay-1" aria-label="Featured opinion article">
           <div>
-            <p class="essay-spotlight-meta">Opinion Article · Tabular ML &amp; Geospatial Feature Engineering</p>
-            <h2><span class="author-inline">[YOUR ESSAY TITLE — e.g., your thesis on tabular models &amp; spatial features]</span></h2>
+            <p class="essay-spotlight-meta">Opinion Article · Applied Machine Learning</p>
+            <h2>People Don&rsquo;t Use ML Models Enough</h2>
             <p>
-              <span class="author-inline">[YOUR 1-SENTENCE HOOK]</span> Write one direct sentence stating your claim and why a researcher reading your portfolio should click through.
+              Everyone is reaching for LLMs right now, even on structured problems where classical machine learning can learn non-linear patterns directly from data&mdash;something my own New Jersey housing research made impossible to ignore.
             </p>
           </div>
           <a class="btn-primary" href="article.html">Read the essay &rarr;</a>
@@ -78,7 +61,7 @@
             <span class="section-index">01 // Selected Work</span>
             <h2 class="section-title">Systems &amp; Research Projects</h2>
           </div>
-          <p class="section-note">Factual build specs from my work, paired with the questions and tradeoffs behind each one.</p>
+          <p class="section-note">What the question was, where it got hard, and what I built.</p>
         </div>
 
         <div class="work-grid">
@@ -87,23 +70,20 @@
             <p class="card-meta">Rowan University · Research Student · Aug 2026 &ndash; Current</p>
             <h3 class="card-title">NJ Property Appraisal ML Pipeline</h3>
             <p class="card-facts">
-              Built a C++ and DuckDB data pipeline joining statewide New Jersey tax assessment and sales records into a versioned dataset of nearly 175,000 property sales. Geolocated properties via state parcel maps with a self-hosted Nominatim geocoder fallback, engineered OpenStreetMap distance-weighted amenity scores (schools, hospitals, transit, restaurants), and tuned a LightGBM + XGBoost ensemble with Optuna (12.7% MAPE, R&sup2; = 0.91 on held-out sales), backed by Cloudflare R2 storage.
+              Built a deterministic C++ and DuckDB pipeline combining five public sources&mdash;NJ ModIV tax rolls (~3.2M parcels/year), SR1A sales (~172k/year), an NJOGIS parcel polygon snapshot with a self-hosted Nominatim fallback for ~0.5% missing polygons, a fixed OpenStreetMap snapshot scored via a compile-time <code>1/d&sup2;</code> gravity model across seven amenity groups, and the FHFA <code>NJSTHPI</code> house price index&mdash;into immutable versioned datasets (<code>v0_3_0</code> on Cloudflare R2). Covering 364,285 arm&rsquo;s-length residential sales across all 21 NJ counties (2021&ndash;mid-2025) with 43 features including leak-free 1-mile comparable sales, an Optuna-tuned LightGBM + CatBoost Huber-loss blend trained on 2021&ndash;2024 sales (336,436 rows) and tested forward-in-time on 27,849 Jan&ndash;Jun 2025 sales reaches an <strong>8.7% median error</strong> (55% within &plusmn;10%, 81% within &plusmn;20%, +1% median bias, R&sup2; = 0.913), cutting typical error by ~20% compared to market-adjusted municipal assessments (10.4% vs. 8.4% on the matched evaluation split).
             </p>
             <div class="metrics-row" aria-label="Technologies and metrics">
-              <span class="tag tag-accent">12.7% MAPE · R&sup2; 0.91</span>
-              <span class="tag">~175k sales</span>
+              <span class="tag tag-accent">8.7% MdAPE · R&sup2; 0.913</span>
+              <span class="tag">364,285 sales</span>
               <span class="tag">C++</span>
               <span class="tag">DuckDB</span>
-              <span class="tag">Python</span>
-              <span class="tag">LightGBM / XGBoost</span>
+              <span class="tag">LightGBM + CatBoost</span>
+              <span class="tag">Optuna</span>
             </div>
-            <div class="author-prompt">
-              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
-              <ul>
-                <li><strong>What was the question?</strong> What appraisal or spatial modeling question were you trying to answer?</li>
-                <li><strong>What was hard?</strong> Name the actual messiest failure mode (e.g., parcel join mismatches, geocoder edge cases, spatial leakage, or outliers).</li>
-                <li><strong>What did you do / what would you ask next?</strong> Explain your own decision and what experiment you want to try next.</li>
-              </ul>
+            <div class="project-details">
+              <p class="project-detail-row"><span class="project-detail-label">Question:</span> Can public tax rolls, sales filings, and spatial context predict unseen future New Jersey home sale prices more accurately than market-adjusted municipal assessments?</p>
+              <p class="project-detail-row"><span class="project-detail-label">What was hard:</span> Our first prototype predicted net taxable value in a single town (Glassboro), which only taught the model to copy each town&rsquo;s assessment fraction. Switching to verified sale prices meant eliminating temporal leakage&mdash;joining each sale to its deed-year assessment, computing comparable sales strictly from earlier deeds, freezing OSM/parcel snapshots, and diagnosing why the cheapest tenth of homes (under $255k) still averaged 30.6% error when 94% of the worst misses were flagged &ldquo;normal&rdquo; by the state despite unrecorded distress or condition issues.</p>
+              <p class="project-detail-row"><span class="project-detail-label">What I did &amp; next:</span> Engineered reproducible C++ stages with versioned datasets and ran step-by-step ablations (10.5% base &rarr; 10.0% + comps &rarr; 9.5% + market trend &rarr; 9.0% + Huber loss &rarr; 8.8% + CatBoost blend &rarr; 8.7% + Optuna), confirming hyperparameter tuning added only 0.1 points while data coverage is the real ceiling. Next: isolate what the seven amenity scores contribute alone and test a model trained without assessment inputs.</p>
             </div>
           </article>
 
@@ -112,22 +92,19 @@
             <p class="card-meta">Global Public Safety · R&amp;D Intern · Jul 2025 &ndash; Current</p>
             <h3 class="card-title">Locally-Hosted RAG &amp; Codebase Assistant</h3>
             <p class="card-facts">
-              Designed an offline Retrieval-Augmented Generation pipeline over company documentation and source repositories, pairing a Vue.js frontend with a C# backend API and Qdrant vector storage. Authored semantic PDF chunking with vision-model descriptions of figures, built static-analysis codebase indexes capturing call graphs and dependencies, and added query rewriting and guardrails.
+              Designed an offline Retrieval-Augmented Generation system over company product manuals and source repositories using a Vue.js web frontend, a C# backend API, Qdrant vector storage, and LM Studio for local LLM, embedding, and tool-calling execution. Authored heading-and-paragraph semantic PDF chunking paired with vision-model figure descriptions, static-analysis codebase indexes with call graphs and dependency tracking, plus query rewriting and guardrails.
             </p>
             <div class="metrics-row" aria-label="Technologies">
               <span class="tag">C#</span>
               <span class="tag">Vue.js</span>
               <span class="tag">Qdrant</span>
+              <span class="tag">LM Studio</span>
               <span class="tag">Static Analysis</span>
-              <span class="tag">RAG</span>
             </div>
-            <div class="author-prompt">
-              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
-              <ul>
-                <li><strong>What was the question?</strong> What made off-the-shelf chunking or retrieval fail for internal docs and repositories?</li>
-                <li><strong>What was hard?</strong> Describe a real bottleneck (e.g., figure extraction, call-graph granularity, or guardrail false positives).</li>
-                <li><strong>What did you do / what would you ask next?</strong> How did you evaluate answer quality, and what still breaks?</li>
-              </ul>
+            <div class="project-details">
+              <p class="project-detail-row"><span class="project-detail-label">Question:</span> How do you build an on-premise assistant over internal manuals and repositories that retrieves the exact right technical context fast enough for real users without any cloud APIs?</p>
+              <p class="project-detail-row"><span class="project-detail-label">What was hard:</span> Our initial prototype on RAGFlow + Ollama hit 70+ second response times, lacked reliable GPU acceleration, fell into recursive thinking loops, and relied on fixed 1,024-character splitting that cut mid-procedure and diluted context. Off-the-shelf semantic chunkers were cloud-only or Python services poorly suited to structured user manuals.</p>
+              <p class="project-detail-row"><span class="project-detail-label">What I did &amp; next:</span> Replaced the wrapper stack with direct orchestration over LM Studio and Qdrant, wrote my own heading-and-paragraph semantic chunking pipeline, added static-analysis call-graph indexing for codebases, and tuned query rewriting and guardrails. Next: improve multi-turn reference resolution and retrieval re-ranking.</p>
             </div>
           </article>
 
@@ -136,7 +113,7 @@
             <p class="card-meta">Global Public Safety · R&amp;D Intern</p>
             <h3 class="card-title">230-Project Java Monorepo Modernization</h3>
             <p class="card-facts">
-              Moved a 230-project Java monorepo (10,000+ source files) from manual workstation builds to automated Azure DevOps CI/CD. Authored a shared parent POM standardizing JUnit 5, Mockito, Surefire, and JaCoCo alongside a reusable build/test/sign/publish pipeline template for Azure Artifacts. Rolled out pipelines and retrofitted unit tests across 191 Maven projects in a single 570-file change while keeping legacy JUnit 3/4 suites running via the vintage engine, planned a 15-phase dependency-ordered Java 25 migration, and converted ANT modules to Gradle—including breaking a six-project circular dependency.
+              Migrated a 230-project Java monorepo (10,000+ source files) from manual workstation builds and shared network outputs to automated Azure DevOps CI/CD. Authored a shared parent POM standardizing JUnit 5, Mockito, Surefire, and JaCoCo alongside a reusable build/test/sign/publish pipeline template for Azure Artifacts, rolled out pipelines and retrofitted unit tests across 191 Maven projects in a single 570-file change, mapped a 15-phase dependency-ordered Java 25 migration, and converted legacy ANT modules to Gradle.
             </p>
             <div class="metrics-row" aria-label="Technologies and metrics">
               <span class="tag tag-accent">230 projects · 10k+ files</span>
@@ -145,13 +122,10 @@
               <span class="tag">Gradle</span>
               <span class="tag">Azure DevOps</span>
             </div>
-            <div class="author-prompt">
-              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
-              <ul>
-                <li><strong>What was the question?</strong> How do you introduce automated testing and modern builds without halting active releases?</li>
-                <li><strong>What was hard?</strong> Walk through untangling the six-project circular dependency or keeping JUnit 3/4/5 aligned.</li>
-                <li><strong>What did you do / what would you ask next?</strong> What surprised you about dependency-ordering a 15-phase Java 25 migration?</li>
-              </ul>
+            <div class="project-details">
+              <p class="project-detail-row"><span class="project-detail-label">Question:</span> How do you standardize testing, artifact publishing, and a multi-stage Java upgrade across 230 interdependent legacy projects without stalling active product releases?</p>
+              <p class="project-detail-row"><span class="project-detail-label">What was hard:</span> Legacy projects depended on IDE classpath variables pointing to local workstation folders, published to network shares with expired signing keystores, mixed JUnit 3/4 suites with newer code, and included coupled ANT builds&mdash;including a six-project circular dependency and conditional bytecode inspection at build time.</p>
+              <p class="project-detail-row"><span class="project-detail-label">What I did &amp; next:</span> Kept legacy JUnit 3/4 tests green via the JUnit vintage engine under a single parent POM, parameterized paths for headless CI agents, broke the six-project circular dependency when moving ANT modules to Gradle, and ordered the 15-phase Java 25 rollout along the dependency graph.</p>
             </div>
           </article>
 
@@ -160,7 +134,7 @@
             <p class="card-meta">Global Public Safety · R&amp;D Intern</p>
             <h3 class="card-title">QLoRA Fine-Tuning of Qwen3.5 0.8B for Structured Queries</h3>
             <p class="card-facts">
-              Built a configurable Google Colab pipeline using Unsloth and QLoRA to fine-tune Qwen3.5 0.8B on a 1,000-example dataset using 4-bit quantization, translating free-form law enforcement person queries into structured JSON records. Merged LoRA adapters and exported the resulting weights to Q4_0 GGUF for local CPU/GPU inference.
+              Built a configurable Google Colab pipeline using Unsloth and 4-bit QLoRA to fine-tune Qwen3.5 0.8B on a 1,000-example dataset, translating free-form law enforcement person queries into structured JSON records. Merged the trained LoRA adapters back into full Hugging Face weights and exported the resulting model to <code>Q4_0</code> GGUF for local inference.
             </p>
             <div class="metrics-row" aria-label="Technologies and metrics">
               <span class="tag tag-accent">0.8B &rarr; Q4_0 GGUF</span>
@@ -169,13 +143,10 @@
               <span class="tag">Unsloth</span>
               <span class="tag">QLoRA</span>
             </div>
-            <div class="author-prompt">
-              <strong>[YOUR WORDS — Question, Hard Part, Next Step]</strong>
-              <ul>
-                <li><strong>What was the question?</strong> Could a sub-1B quantized model emit reliable schema-valid JSON locally?</li>
-                <li><strong>What was hard?</strong> What errors appeared after 4-bit Q4_0 quantization or on ambiguous queries?</li>
-                <li><strong>What did you do / what would you ask next?</strong> How did you test schema fidelity, and where would you push accuracy next?</li>
-              </ul>
+            <div class="project-details">
+              <p class="project-detail-row"><span class="project-detail-label">Question:</span> Could a compact 0.8B parameter model quantized down to 4 bits reliably turn messy natural-language person queries into strict schema-valid JSON locally?</p>
+              <p class="project-detail-row"><span class="project-detail-label">What was hard:</span> Small models are sensitive to phrasing edge cases and easily slip out of strict JSON formatting or hallucinate missing fields&mdash;especially after merging LoRA adapters and quantizing down to <code>Q4_0</code> GGUF.</p>
+              <p class="project-detail-row"><span class="project-detail-label">What I did &amp; next:</span> Structured the 1,000-example training set around exact target schemas, tuned 4-bit QLoRA training in Unsloth, verified merged Hugging Face checkpoints before GGUF export, and kept inference lightweight enough to run locally alongside larger tools.</p>
             </div>
           </article>
         </div>
@@ -185,13 +156,13 @@
           <article class="compact-card">
             <h3>[WIP] AI-Assisted Legacy Software Debugging</h3>
             <p>
-              Investigating build environments and test harnesses to extend an AI bug-fixing agent to legacy VB6 and .NET Framework applications; scripted SQL Server test database rebuilds and synthetic data population using Python, SQL, and Bash.
+              Researching build environments and isolated test harnesses to extend an automated bug-fixing agent to legacy VB6 and .NET Framework applications; scripted SQL Server test database rebuilds and synthetic data population using Python, SQL, and Bash.
             </p>
           </article>
           <article class="compact-card">
             <h3>FIRST Robotics Championship (2023&ndash;2025)</h3>
             <p>
-              Team lead. Configured swerve drive modules, led arm design and custom part fabrication, and built an ESP32-based sensor controller in C++ integrating IMU and optical flow data onto the robot CAN bus with an onboard pit-debugging status display.
+              Team lead. Set up swerve drive modules, led arm design and custom part fabrication, and built an ESP32-based sensor controller in C++ integrating IMU and optical flow data onto the robot CAN bus with an onboard pit-debugging status display.
             </p>
           </article>
         </div>
@@ -213,13 +184,12 @@
             <p class="card-meta">Ongoing Independent Project · C++ &amp; Python</p>
             <h3 class="card-title">[WIP] Independent Honda Accord ECU Tuning Software</h3>
             <p class="card-facts">
-              Developing independent ECU tuning software for a Honda Accord. Reverse-engineered KTuner&rsquo;s binary datalog format and implemented C++ and Python tooling to decode engine sensor streams, export CSV logs, and validate decoded channels against reference exports.
+              Reverse-engineering KTuner&rsquo;s binary datalog (<code>.kdlg</code>) and calibration (<code>.kcl</code>) formats and building a read-only C++ decoder (<code>kdlg2csv</code>) and Python analysis workbench (<code>ktune</code>) to inspect engine sensor logs, export CSVs, and verify outputs deterministically against reference exports.
             </p>
-            <div class="author-prompt">
-              <strong>[YOUR WORDS — Why This &amp; What You Found]</strong>
-              <p style="margin: 0.35rem 0 0;">
-                Write 3–4 sentences in your own words: why you started reverse-engineering KTuner&rsquo;s format, one specific byte-layout or scaling puzzle you cracked while validating against reference CSVs, and what you are building next.
-              </p>
+            <div class="project-details">
+              <p class="project-detail-row"><span class="project-detail-label">Why I started it:</span> I wanted to inspect and analyze my Honda Accord&rsquo;s engine telemetry with open, reproducible tooling rather than relying solely on opaque commercial GUI exports.</p>
+              <p class="project-detail-row"><span class="project-detail-label">What I cracked:</span> Decoded the <code>\x04KTDL</code> envelope (543-byte physical records, 531 payload bytes, big-endian millisecond timestamps) in C++ and matched all 195,700 timestamps against reference exports&mdash;while catching three logs whose headers disagreed with physical EOF record counts by 153&ndash;387 records. Inside <code>.kcl</code> gzip payloads, uncovered a position-dependent additive byte normalization (<code>(stored[i] - slope*i - salt[i mod 4]) mod 256</code>) that exposed the <code>37805-5G1-L14</code> identifier and collapsed an apparent 281,861-byte diff between two tunes down to 141 actual changed bytes.</p>
+              <p class="project-detail-row"><span class="project-detail-label">What&rsquo;s next:</span> Building controlled single-cell calibration diffs to map remaining table boundaries safely before touching any live ECU writes.</p>
             </div>
           </article>
 
@@ -261,7 +231,7 @@
           </div>
           <div class="skill-group">
             <h3>Machine Learning &amp; AI</h3>
-            <p>RAG pipelines, Qdrant vector databases, semantic parsing, LoRA &amp; QLoRA fine-tuning (Unsloth / Hugging Face), LightGBM, XGBoost, Optuna, prompt engineering.</p>
+            <p>LightGBM, CatBoost, XGBoost, Optuna, RAG pipelines, Qdrant vector databases, semantic parsing, LoRA &amp; QLoRA fine-tuning (Unsloth / Hugging Face).</p>
           </div>
           <div class="skill-group">
             <h3>Web, Build Systems &amp; CI/CD</h3>
@@ -282,14 +252,14 @@
                   <span>Rowan University &mdash; Research Student</span>
                   <span class="timeline-date">Aug 2026 &ndash; Current</span>
                 </div>
-                <div class="timeline-sub">ML research on NJ housing prices, C++ &amp; DuckDB statewide dataset construction, cloud storage &amp; team documentation.</div>
+                <div class="timeline-sub">ML research on NJ housing prices (364k+ sales), deterministic C++ &amp; DuckDB dataset pipelines, LightGBM/CatBoost modeling, cloud data storage &amp; documentation.</div>
               </li>
               <li class="timeline-item">
                 <div class="timeline-item-head">
                   <span>Global Public Safety &mdash; R&amp;D Intern</span>
                   <span class="timeline-date">Jul 2025 &ndash; Current</span>
                 </div>
-                <div class="timeline-sub">Offline RAG chatbot, semantic vector DB construction, Java monorepo CI/CD modernization, QLoRA fine-tuning.</div>
+                <div class="timeline-sub">Offline RAG assistant, semantic vector DB construction, 230-project Java monorepo CI/CD modernization, QLoRA fine-tuning.</div>
               </li>
               <li class="timeline-item">
                 <div class="timeline-item-head">
@@ -320,14 +290,6 @@
               </li>
             </ul>
           </div>
-        </div>
-
-        <div class="resume-bar">
-          <p><strong>Full Resume (Attachment):</strong> This site is the portfolio; a printable copy of my resume belongs alongside it once personal address/phone details are redacted.</p>
-          <span class="author-inline">Add redacted PDF at assets/Gabe-Rubin-Resume.pdf</span>
-          <!-- Once added, replace the span above with:
-          <a class="contact-pill" href="assets/Gabe-Rubin-Resume.pdf">Download Resume PDF</a>
-          -->
         </div>
       </div>
     </section>
