@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>People Don&rsquo;t Use ML Models Enough — Gabe Rubin</title>
-  <meta name="description" content="Opinion essay by Gabe Rubin on why tabular machine learning models remain underused in the LLM era, backed by NJ housing research and spatial/time-series benchmarks.">
+  <meta name="description"
+    content="Opinion essay by Gabe Rubin on why tabular machine learning models remain underused in the LLM era, backed by NJ housing research and spatial/time-series benchmarks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to article</a>
 
@@ -35,35 +40,49 @@
         <div class="article-meta">
           <span>By Gabe Rubin</span>
           <span>December 2026</span>
-          <span>~7 min read</span>
+          <span>~6 min read</span>
         </div>
       </header>
 
       <div class="article-body reveal reveal-delay-1">
         <p>
-          People do not use ML models enough. Right now, people are so focused on LLMs that in almost every situation they see an LLM as the solution. If a task involves messy records, forecasting, pricing, or classification, the default instinct has become wrapping a prompt around a language model rather than asking whether the problem is actually a numerical system waiting for a tabular ML model.
+          People do not use ML models enough. Right now, people are so focused on LLMs that in almost every situation
+          they see an LLM as the solution. If a task involves messy records, forecasting, pricing, or classification,
+          the default instinct has become wrapping a prompt around a language model rather than asking whether the
+          problem is actually a numerical system waiting for a tabular ML model.
         </p>
 
         <p>
-          Classical ML models are incredibly powerful when they can be applied, and there are many situations where they can be used and people simply don&rsquo;t realize it. That is especially true when you consider how many systems in the real world can be mathematically modeled&mdash;even when our human brains can&rsquo;t conceptualize such non-linear models across dozens of interacting variables. The excellent thing about ML models is that they find those patterns for us. When you use them, the job of the human shifts from trying to guess and hand-code the pattern themselves to focusing on providing enough clean, useful data for the ML model to learn the pattern itself.
+          Classical ML models are incredibly powerful when they can be applied, and there are many situations where they
+          can be used and people simply don&rsquo;t realize it. That is especially true when you consider how many
+          systems in the real world can be mathematically modeled&mdash;even when our human brains can&rsquo;t
+          conceptualize such non-linear models across dozens of interacting variables. The excellent thing about ML
+          models is that they find those patterns for us. When you use them, the job of the human shifts from trying to
+          guess and hand-code the pattern themselves to focusing on providing enough clean, useful data for the ML model
+          to learn the pattern itself.
         </p>
 
         <p>
-          I build locally hosted LLM tools at my internship, so I am not anti-LLM. I just think we keep reaching for a next-token predictor on problems that are built for gradient-boosted trees or statistical learners. That contrast became a lot more obvious to me while doing machine learning research on New Jersey housing prices at Rowan University.
+          I build locally hosted LLM tools at my internship, so I am not anti-LLM. I just think we keep reaching for an
+          LLM on problems that are built for gradient-boosted trees or statistical learners. That
+          contrast became a lot more obvious to me while doing machine learning research on New Jersey housing prices.
         </p>
 
         <h2>What My Housing Research Taught Me About Letting Data Find the Pattern</h2>
 
         <p>
-          My school research started small&mdash;trying to predict municipal net taxable values for a single town, Glassboro&mdash;before we realized predicting tax assessments mostly teaches a model to copy how that one town assesses property. We pivoted to predicting actual arm&rsquo;s-length sale prices across all 21 counties in New Jersey using only public records. Our deterministic C++ and DuckDB pipeline joins five public sources: NJ ModIV tax rolls (~3.2 million parcels per year), SR1A verified sales (~172,000 sales per year), NJOGIS parcel polygons (with a self-hosted Nominatim geocoder fallback for the ~0.5% without polygons), a fixed OpenStreetMap snapshot scored with a <code>1/d&sup2;</code> gravity model across seven amenity categories, and the FHFA New Jersey House Price Index.
+          My school research started with trying to predict municipal net taxable values for a single town,
+          Glassboro. We soon realized predicting tax assessments mostly teaches a model to copy how that one town
+          assesses property. We pivoted to predicting actual arm&rsquo;s-length sale prices across all 21 counties in
+          New Jersey using only publicly available information.
         </p>
 
         <p>
-          That gives us 364,285 arm&rsquo;s-length sales from 2021 to mid-2025 with 43 features per sale, including leak-free 1-mile comparable sales computed strictly from earlier deeds. Trained on 2021&ndash;2024 sales (336,436 rows) and tested forward-in-time on 27,849 unseen sales from the first half of 2025, an Optuna-tuned LightGBM and CatBoost Huber-loss blend achieves an <strong>8.7% median error</strong> (55% of predictions within &plusmn;10%, 81% within &plusmn;20%, R&sup2; = 0.913), cutting typical error by roughly 20% compared to market-adjusted municipal assessments alone.
-        </p>
-
-        <p>
-          What really proved my point about ML finding patterns humans misjudge wasn&rsquo;t just the accuracy&mdash;it was inspecting the LightGBM feature splits afterward. Going into the run, I expected neighborhood amenities (especially K&ndash;12 schools) to rank near the top. I did not expect <code>municipality_code</code> to be #1 by a landslide.
+          What really proved my point about ML finding patterns humans misjudge wasn&rsquo;t just the accuracy&mdash;it
+          was inspecting which features the model found to be most important. Going into the run, I expected
+          neighborhood amenities
+          (especially K&ndash;12 schools) to rank within the top 10. I did not expect the municipality code to be #1
+          by a landslide.
         </p>
 
         <div class="table-wrap" role="region" aria-label="Top LightGBM split counts from December 2026 run">
@@ -119,53 +138,112 @@
             </tbody>
           </table>
         </div>
-
         <p>
-          In the tuned run, <code>municipality_code</code> got nearly twice as many splits as the second-highest feature, followed by market timing, physical size and age, sale history, and comparable-sales distance and price features—while K&ndash;12 education sat back at 15,403 splits, even behind civic amenities (16,402). Later, when I talked to someone who worked with mortgages, his explanation of how a house&rsquo;s value is actually determined matched the ML splits almost word for word: the two biggest drivers are <strong>location</strong> and <strong>comparable sales</strong>. The tree ensemble discovered real-world domain truth directly from the table without anyone coding an appraiser&rsquo;s rulebook by hand.
+          In the tuned run, the municipality code got nearly twice as many splits as the second-highest feature (sale
+          year), followed by living space, year built, sale history, and the distance to comparable and nearby sales.
+          Meanwhile, K&ndash;12 education sat back at 15,403 splits, even behind civic amenities (16,402). Later, when I
+          talked to someone who worked with mortgages, he explained that two of the main things that determine a
+          house&rsquo;s value are <strong>location</strong> and <strong>comparable sales</strong>. Without anyone coding
+          an appraiser&rsquo;s rulebook by hand, the tree model had arrived at the same answer directly from the data.
         </p>
 
-        <h2>Why Intuition Gets Real-World Spatial Systems Wrong</h2>
+        <h2>Why Human Intuition Misses These Patterns</h2>
 
         <p>
-          If you try to reason about housing prices from common sense alone, you end up with tidy assumptions like &ldquo;being near schools and shops raises prices.&rdquo; The empirical literature shows why those linear stories break down. In a 2024 study of over 16,000 residential transactions across Warsaw, Pozna&#x144;, and Olsztyn, Cellmer, Be&#x142;ej, and Trojanek modeled OpenStreetMap points of interest across ten categories using OLS, Quantile Regression, and Spatial Quantile Regression <a class="cite" href="#ref-1">[1]</a>.
-        </p>
-
-        <p>
-          Their results echoed the exact surprise I saw in New Jersey. While combined POI density had a positive collective relationship with prices, individual categories behaved in ways human intuition rarely predicts: <code>education</code> and <code>healthcare</code> were statistically insignificant across all three cities in both OLS and median spatial quantile models (<em>p</em> &gt; 0.05), <code>transportation</code> turned negative in Warsaw because transit stops cluster along noisy, congested roads, and <code>shop &amp; service</code> acted as a negative predictor in Pozna&#x144; and Warsaw&mdash;even flipping from positive in the cheapest apartments to negative in the top 20% price quantile in Warsaw <a class="cite" href="#ref-1">[1]</a>. Meanwhile, structural size, construction era, distance to the center, and spatial autocorrelation (Moran&rsquo;s <em>I</em> from 0.119 to 0.249) carried heavy weight <a class="cite" href="#ref-1">[1]</a>. As the authors note, schools influence broader zones than a 250 m walking kernel—which is why a broader location identifier like <code>municipality_code</code> absorbs so much signal in New Jersey, where school districts align closely with municipal lines.
-        </p>
-
-        <blockquote>
-          <p style="margin: 0;">
-            Individual features rarely act cleanly in isolation. Models built on real transaction tables pick up non-linear interactions, threshold effects, and spatial structure that human intuition flattens out.
-          </p>
-        </blockquote>
-
-        <h2>Bigger Foundation Models Don&rsquo;t Beat Focused ML and Good Data</h2>
-
-        <p>
-          Even within machine learning, the instinct today is to throw a massive transformer or foundation model at every dataset. The 2026 HouseTS benchmark by Wang et al. is a sharp reality check <a class="cite" href="#ref-2">[2]</a>. They assembled a multimodal panel covering over 6,000 U.S. ZIP codes across 30 metro areas from 2012 to 2023—aligning monthly Zillow/Redfin housing metrics, monthly OpenStreetMap POI counts, annual Census socioeconomic data, and annual aerial imagery—and benchmarked 16 model families across statistical baselines, tree ensembles, deep sequence/graph networks, and pretrained time-series foundation models (TimesFM and Chronos2) <a class="cite" href="#ref-2">[2]</a>.
+          If you try to reason about housing prices from common sense alone, you end up with simple rules like
+          &ldquo;being near schools and shops raises prices.&rdquo; Real transaction data shows why those assumptions
+          break down. In a 2024 study of over 16,000 residential sales across Warsaw, Pozna&#x144;, and Olsztyn,
+          Cellmer, Be&#x142;ej, and Trojanek tested OpenStreetMap points of interest across ten categories using OLS,
+          quantile regression, and spatial quantile regression <a class="cite" href="#ref-1">[1]</a>.
         </p>
 
         <p>
-          Across both multivariate and univariate forecasting horizons, lightweight regularized linear models (DLinear and ARDL) beat deep transformers like Informer and PatchTST, graph neural networks, and pretrained foundation models in both zero-shot and fine-tuned modes <a class="cite" href="#ref-2">[2]</a>. Just as telling, their preprocessing ablation showed that adding z-score normalization after a log transform made almost no difference to Random Forest or XGBoost, whereas gradient-trained neural architectures like Informer collapsed from a 0.4567 MAPE down to 0.0447 once proper normalization was added <a class="cite" href="#ref-2">[2]</a>. And in their cross-feature correlations, broad location/market baselines (median home value <em>r</em> = 0.83, per capita income <em>r</em> = 0.60, median rent <em>r</em> = 0.51) towered over single amenity counts like schools (<em>r</em> = 0.22) or hospitals (<em>r</em> = 0.19) <a class="cite" href="#ref-2">[2]</a>.
-        </p>
-
-        <h2>The Human Job Shifts to Data&mdash;And Where LLMs Actually Belong</h2>
-
-        <p>
-          My own ablation steps in New Jersey drove home the same lesson: better data and domain framing beat model tinkering every time. Adding leak-free comparable sales cut median error from 10.5% to 10.0%, adjusting for the FHFA market trend dropped it to 9.5%, switching to Huber loss to resist outliers pushed it to 9.0%, and blending in CatBoost hit 8.8%. Running 60 Optuna hyperparameter tuning trials afterward moved the needle by only 0.1 percentage points, to 8.7%.
+          Their results lined up closely with what I saw in New Jersey. When they lumped all points of interest
+          together, higher overall density did correlate with higher prices. Once they split those amenities into
+          separate categories, individual features behaved in ways you wouldn&rsquo;t expect <a class="cite"
+            href="#ref-1">[1]</a>.
         </p>
 
         <p>
-          And when I inspected where the model still failed, the bottleneck wasn&rsquo;t model capacity—it was missing data. The cheapest tenth of homes (under $255k) averaged a 30.6% error, and 94% of the worst misses (&gt;50% off) were homes sold far below their assessment that the state still tagged as &ldquo;normal&rdquo; market sales. Public ModIV tax rolls simply do not record bedroom counts, bathroom counts, roof condition, or distress.
+          Education and healthcare were not statistically significant in any of the three cities in their OLS or median
+          spatial models (<em>p</em> &gt; 0.05) <a class="cite" href="#ref-1">[1]</a>. Transportation had a negative
+          effect in Warsaw, likely because transit stops cluster along busy, noisy roads. Shops and services also
+          showed a negative relationship in Pozna&#x144; and Warsaw, and in Warsaw they even flipped from positive for
+          the cheapest apartments to negative for the most expensive 20% <a class="cite" href="#ref-1">[1]</a>.
         </p>
 
         <p>
-          That is also where I think the boundary between classical ML and LLMs should sit. Notice how HouseTS actually used vision-language models and an LLM-as-a-judge <a class="cite" href="#ref-2">[2]</a>: not to guess home prices directly, which would fail badly, but to convert multi-year aerial photographs into structured JSON neighborhood-change scores with cross-model disagreement checks and human review. That is the right division of labor. Let LLMs and VLMs turn unstructured text, listings, permits, or imagery into clean structured signals—and let dedicated tabular ML models learn the mathematical relationships from the data.
+          Meanwhile, physical traits like floor area and construction era, distance to the city center, and nearby sales
+          prices (spatial autocorrelation, with Moran&rsquo;s <em>I</em> between 0.119 and 0.249) were much more
+          consistent <a class="cite" href="#ref-1">[1]</a>. The authors pointed out that schools affect broader areas
+          than a 250-meter walking radius, which helps explain why the municipality code absorbs so much signal in New
+          Jersey, where school districts largely follow town boundaries.
+        </p>
+
+        <h2>Bigger Models Don&rsquo;t Automatically Win</h2>
+
+        <p>
+          Even inside machine learning, people often assume a huge transformer or foundation model will beat simpler
+          methods on any dataset. The 2026 HouseTS benchmark by Wang et al. shows how often that assumption fails <a
+            class="cite" href="#ref-2">[2]</a>. They built a dataset covering over 6,000 U.S. ZIP codes across 30 metro
+          areas from 2012 to 2023, combining monthly Zillow and Redfin market indicators, monthly OpenStreetMap POI
+          counts, annual Census data, and annual aerial photos <a class="cite" href="#ref-2">[2]</a>.
         </p>
 
         <p>
-          If I had to summarize what I&rsquo;d test next in my own pipeline, it is two data experiments, not a bigger neural architecture: running a clean ablation isolating what our seven OSM amenity scores contribute on their own, and training a version without tax assessment inputs to see how strongly structural features and comparable sales hold up independently. When a problem lives in tables of real-world measurements, you don&rsquo;t need an LLM to pretend it understands the system. Give a good ML model clean, honest data, and it will show you how the system actually works.
+          Across that dataset, they tested 16 model families ranging from statistical baselines and tree ensembles to
+          deep sequence models, graph neural networks, and pretrained time-series foundation models (TimesFM and
+          Chronos2) <a class="cite" href="#ref-2">[2]</a>. Across both univariate and multivariate forecasting horizons,
+          simpler regularized linear models (DLinear and ARDL) beat deep transformers like Informer and PatchTST, graph
+          neural networks, and both foundation models, even after fine-tuning <a class="cite" href="#ref-2">[2]</a>.
+        </p>
+
+        <p>
+          Their preprocessing results made the same point in a different way. Adding z-score normalization after a log
+          transform barely changed Random Forest or XGBoost, while neural models like Informer were unstable without it
+          (dropping from 0.4567 MAPE to 0.0447 once normalized) <a class="cite" href="#ref-2">[2]</a>. In their
+          feature correlations, broad area numbers like median home value (<em>r</em> = 0.83), per capita income
+          (<em>r</em> = 0.60), and median rent (<em>r</em> = 0.51) also correlated much more strongly with price than
+          single amenity counts like schools (<em>r</em> = 0.22) or hospitals (<em>r</em> = 0.19) <a class="cite"
+            href="#ref-2">[2]</a>. That matches both Cellmer et al. <a class="cite" href="#ref-1">[1]</a> and what I
+          found in New Jersey.
+        </p>
+
+        <h2>Where the Work Actually Goes (and Where LLMs Fit)</h2>
+
+        <p>
+          In my own New Jersey pipeline, almost all of the progress came from better inputs and cleaner training setup
+          rather than tuning model parameters. On unseen 2025 sales, adding comparable sales dropped our median error
+          from 10.5% to 10.0%. Adjusting for the FHFA New Jersey house price index brought it to 9.5%. Switching to Huber
+          loss so outliers wouldn&rsquo;t dominate training brought it to 9.0%, and blending LightGBM with CatBoost hit
+          8.8%. Running 60 Optuna tuning trials after that only moved the score another 0.1 points, down to 8.7%.
+        </p>
+
+        <p>
+          Looking at the remaining misses showed the same thing: the limit is data, not model capacity. The cheapest
+          10% of homes (under $255k) still averaged a 30.6% error, and 94% of the biggest misses (over 50% off) sold
+          well below their assessment even though the state tagged them as normal market sales. Public tax rolls do not
+          record bedroom counts, bathroom counts, interior condition, or distress, and no model can learn a factor that
+          isn&rsquo;t in the table.
+        </p>
+
+        <p>
+          This is also where I think LLMs actually belong alongside classical ML. In HouseTS, the authors didn&rsquo;t ask
+          a language model to guess housing prices from raw numbers <a class="cite" href="#ref-2">[2]</a>. Instead, they
+          used vision-language models and an LLM judge to turn multi-year aerial photos into structured JSON
+          descriptions and change scores, with human review on cases where models disagreed <a class="cite"
+            href="#ref-2">[2]</a>. That makes a lot of sense: use LLMs where language or messy unstructured inputs are
+          the problem, like pulling condition clues out of listings, building permits, or imagery, and let ML models
+          learn the pricing math from the structured data.
+        </p>
+
+        <p>
+          For my own project, the next steps I want to run are two data experiments rather than chasing a bigger
+          architecture: first, a direct run with and without the seven amenity scores to measure how much they add on
+          their own, and second, training without tax assessment inputs to see how strongly location, structure, and
+          comparable sales hold up independently. When a problem is really a mathematical system hidden in rows of data,
+          an LLM is the wrong tool for the job. Put the effort into good data, pick a solid ML model, and let it find
+          the pattern.
         </p>
       </div>
 
@@ -176,13 +254,16 @@
             Rados&#x142;aw Cellmer, Miros&#x142;aw Be&#x142;ej, and Rados&#x142;aw Trojanek (2024).
             <em>Housing prices and points of interest in three Polish cities</em>.
             Journal of Housing and the Built Environment, Vol. 39, pp. 1509&ndash;1540.
-            <a href="https://doi.org/10.1007/s10901-024-10124-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10901-024-10124-7</a>
+            <a href="https://doi.org/10.1007/s10901-024-10124-7" target="_blank"
+              rel="noopener noreferrer">https://doi.org/10.1007/s10901-024-10124-7</a>
           </li>
           <li id="ref-2">
-            Shengkun Wang, Yanshen Sun, Fanglan Chen, Linhan Wang, Naren Ramakrishnan, Chang-Tien Lu, and Yinlin Chen (2026).
+            Shengkun Wang, Yanshen Sun, Fanglan Chen, Linhan Wang, Naren Ramakrishnan, Chang-Tien Lu, and Yinlin Chen
+            (2026).
             <em>HouseTS: A Large-Scale, Multimodal Spatiotemporal U.S. Housing Dataset and Benchmark</em>.
             arXiv:2506.00765v2.
-            <a href="https://arxiv.org/abs/2506.00765" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2506.00765</a>
+            <a href="https://arxiv.org/abs/2506.00765" target="_blank"
+              rel="noopener noreferrer">https://arxiv.org/abs/2506.00765</a>
           </li>
         </ol>
       </section>
@@ -197,9 +278,11 @@
         <a href="article.html">Opinion Essay</a>
         <a href="mailto:gaberubin@outlook.com">gaberubin@outlook.com</a>
         <a href="https://github.com/gaberubin" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/gabriel-rubin-a97254264" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/gabriel-rubin-a97254264" target="_blank"
+          rel="noopener noreferrer">LinkedIn</a>
       </nav>
     </div>
   </footer>
 </body>
+
 </html>
